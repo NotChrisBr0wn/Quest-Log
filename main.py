@@ -32,19 +32,19 @@ class QuestLogApp(App):
         yield Footer()
 
     def on_mount(self) -> None:
-        self.entries = load_entries() 
         table = self.query_one("#backlog_table", DataTable)
 
         table.cursor_type = "row"
         table.zebra_stripes = True
 
-        table.add_columns("Título", "Tipo", "Estado", "Progresso", "Rating")
-        self.entries = []
+        table.add_columns("Título", "Categoria", "Estado", "Progresso", "Rating")
+        
+        self.entries = load_entries()  
         
         for entry in self.entries:
             table.add_row(
                 entry.title,
-                entry.type,
+                entry.category,
                 entry.status,
                 entry.progress,
                 str(entry.rating) if entry.rating is not None else "N/A"

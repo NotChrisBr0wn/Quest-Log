@@ -4,7 +4,7 @@ from dataclasses import dataclass, asdict
 @dataclass
 class Entry:
     title: str
-    type: str
+    category: str
     status: str
     progress: str
     rating: int | None = None
@@ -18,7 +18,7 @@ class Entry:
     def from_dict(cls, data: dict) -> "Entry":
         return cls(
             title=data["title"],
-            category=data["type"],
+            category=data["category"],
             status=data["status"],
             progress=data["progress"],
             rating=data.get("rating")   

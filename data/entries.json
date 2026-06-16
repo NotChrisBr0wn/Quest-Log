@@ -1,9 +1,16 @@
 [
-  {
-    "title": "Bravely Default",
-    "category": "Game",
-    "status": "Playing",
-    "progress": "3h",
-    "rating": "Not rated yet"
-  }
+    {
+        "title": "Bravely Default",
+        "category": "Game",
+        "status": "Playing",
+        "progress": "42h",
+        "rating": 9
+    },
+    {
+        "title": "Attack on Titan",
+        "category": "Anime",
+        "status": "Completed",
+        "progress": "89/89 eps",
+        "rating": 10
+    }
 ]
