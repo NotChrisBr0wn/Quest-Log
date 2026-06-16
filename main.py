@@ -2,9 +2,16 @@ from textual.app import App, ComposeResult
 from textual.widgets import Header, Footer, DataTable, Static
 from pyfiglet import Figlet
 
+from storage.json_storage import load_entries, save_entries
+
 
 class QuestLogApp(App):
     CSS_PATH = "app.tcss" # ! Caminho do CSS
+    
+    def __init__(self):
+        super().__init__()
+        self.entries = []
+    
     TITLE = "Quest Log"
 
     BINDINGS = [
@@ -25,6 +32,7 @@ class QuestLogApp(App):
         yield Footer()
 
     def on_mount(self) -> None:
+        self.entries = load_entries() 
         table = self.query_one("#backlog_table", DataTable)
 
         table.cursor_type = "row"
@@ -34,7 +42,13 @@ class QuestLogApp(App):
         self.entries = []
         
         for entry in self.entries:
-            table.add_row(*entry)
+            table.add_row(
+                entry.title,
+                entry.type,
+                entry.status,
+                entry.progress,
+                str(entry.rating) if entry.rating is not None else "N/A"
+            )
 
     def action_add_entry(self) -> None:
         self.notify("Adicionar entrada ainda não implementado.")
