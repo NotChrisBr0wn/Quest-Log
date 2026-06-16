@@ -1,0 +1,12 @@
+#title {
+    color: #b40000;
+    text-style: bold;
+    border: solid #00ffff;
+    margin: 1;
+    padding: 1;
+    content-align: center middle;
+}
+
+#backlog_table {
+    column-span: 5;
+}
